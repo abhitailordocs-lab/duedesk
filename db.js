@@ -2,6 +2,7 @@ import pg from 'pg';
 pg.types.setTypeParser(1082, v => v);          // DATE -> 'YYYY-MM-DD'
 pg.types.setTypeParser(1700, v => parseFloat(v)); // NUMERIC -> number
 export const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+pool.on('error', e => console.error('db pool error (ignored):', e.message));
 export const q = (t, p = []) => pool.query(t, p).then(r => r.rows);
 export const one = (t, p = []) => q(t, p).then(r => r[0] || null);
 
